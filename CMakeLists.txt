@@ -26,6 +26,8 @@ if(ESP_PLATFORM)
 else()
     if(NOT ENABLE_EMULATION)
         set(PICO_USE_FASTEST_SUPPORTED_CLOCK 1)
+        list(APPEND PICO_BOARD_HEADER_DIRS "${CMAKE_CURRENT_LIST_DIR}/pico-keys-sdk/boards")
+        list(REMOVE_DUPLICATES PICO_BOARD_HEADER_DIRS)
         include(pico_sdk_import.cmake)
     endif()
 
