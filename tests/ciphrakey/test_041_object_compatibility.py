@@ -1,9 +1,9 @@
 """
 Run this test against externally managed emulator instances in three phases:
 
-1. PICO_FIDO_COMPAT_PHASE=create with the legacy firmware.
-2. PICO_FIDO_COMPAT_PHASE=upgrade with the current firmware on the same flash.
-3. PICO_FIDO_COMPAT_PHASE=restart after restarting the current firmware.
+1. CIPHRAKEY_COMPAT_PHASE=create with the legacy firmware.
+2. CIPHRAKEY_COMPAT_PHASE=upgrade with the current firmware on the same flash.
+3. CIPHRAKEY_COMPAT_PHASE=restart after restarting the current firmware.
 
 Use tests/run-test-041-compatibility.bat on Windows or the corresponding
 .sh launcher on Linux to automate all three phases.
@@ -28,7 +28,7 @@ from utils import send_apdu
 
 
 PIN = "12345678"
-STATE_DIR = Path(os.environ.get("PICO_FIDO_COMPAT_DIR", "/tmp/pico-fido-object-compatibility"))
+STATE_DIR = Path(os.environ.get("CIPHRAKEY_COMPAT_DIR", "/tmp/ciphrakey-object-compatibility"))
 STATE_FILE = STATE_DIR / "credentials.pickle"
 OATH_AID = [0xa0, 0x00, 0x00, 0x05, 0x27, 0x21, 0x01]
 OATH_INS_PUT = 0x01
@@ -83,7 +83,7 @@ def assert_enumerated_rps(management: CredentialManagement, state: dict) -> None
 
 
 def assert_mismatched_legacy_rp_is_rejected(device: Device, rp: dict) -> None:
-    flash_path = Path(os.environ.get("PICO_FIDO_COMPAT_FLASH", "memory.flash"))
+    flash_path = Path(os.environ.get("CIPHRAKEY_COMPAT_FLASH", "memory.flash"))
     if not flash_path.is_file():
         pytest.skip("run the compatibility test with an emulator flash image")
 
@@ -121,7 +121,7 @@ def assert_mismatched_legacy_rp_is_rejected(device: Device, rp: dict) -> None:
 
 
 def replace_legacy_rp_with_mismatched_plaintext(rp: dict, old_hash: bytes, new_hash: bytes) -> None:
-    flash_path = Path(os.environ.get("PICO_FIDO_COMPAT_FLASH", "memory.flash"))
+    flash_path = Path(os.environ.get("CIPHRAKEY_COMPAT_FLASH", "memory.flash"))
     if not flash_path.is_file():
         pytest.skip("run the compatibility test with an emulator flash image")
 
@@ -147,7 +147,7 @@ def replace_legacy_rp_with_mismatched_plaintext(rp: dict, old_hash: bytes, new_h
 
 
 def assert_mismatched_legacy_rp_stays_unsealed(rp: dict) -> None:
-    flash_path = Path(os.environ.get("PICO_FIDO_COMPAT_FLASH", "memory.flash"))
+    flash_path = Path(os.environ.get("CIPHRAKEY_COMPAT_FLASH", "memory.flash"))
     if not flash_path.is_file():
         pytest.skip("run the compatibility test with an emulator flash image")
 
@@ -302,7 +302,7 @@ def verify_restart(card) -> None:
 
 
 def test_legacy_and_container_records_survive_upgrade_and_restart(ccid_card) -> None:
-    phase = os.environ.get("PICO_FIDO_COMPAT_PHASE")
+    phase = os.environ.get("CIPHRAKEY_COMPAT_PHASE")
     if phase == "create":
         create_legacy_state(ccid_card)
     elif phase == "upgrade":
@@ -310,4 +310,4 @@ def test_legacy_and_container_records_survive_upgrade_and_restart(ccid_card) -> 
     elif phase == "restart":
         verify_restart(ccid_card)
     else:
-        pytest.skip("set PICO_FIDO_COMPAT_PHASE to create, upgrade, or restart")
+        pytest.skip("set CIPHRAKEY_COMPAT_PHASE to create, upgrade, or restart")

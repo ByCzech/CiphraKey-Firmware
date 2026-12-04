@@ -1,5 +1,10 @@
 #
-# This file is part of the Pico FIDO distribution (https://github.com/polhenarejos/pico-fido).
+# This file is part of CiphraKey-Firmware.
+# https://github.com/ByCzech/CiphraKey-Firmware
+#
+# Copyright (c) 2026 Jaroslav Mikulík.
+# Based on Pico FIDO by Pol Henarejos.
+# https://github.com/polhenarejos/pico-fido
 # Copyright (c) 2022 Pol Henarejos.
 #
 # This program is free software: you can redistribute it and/or modify
@@ -31,12 +36,12 @@ else()
         include(pico_sdk_import.cmake)
     endif()
 
-    project(pico_fido C CXX ASM)
+    project(ciphrakey C CXX ASM)
 
     set(CMAKE_C_STANDARD 11)
     set(CMAKE_CXX_STANDARD 17)
 
-    add_executable(pico_fido)
+    add_executable(ciphrakey)
 endif()
 
 include(pico-keys-sdk/cmake/options.cmake)
@@ -140,7 +145,7 @@ endif()
 
 SET_VERSION(ver_major ver_minor "${CMAKE_CURRENT_LIST_DIR}/src/fido/version.h")
 if(ESP_PLATFORM)
-    project(pico_fido)
+    project(ciphrakey)
 endif()
 
 set(INCLUDES ${INCLUDES}
@@ -148,13 +153,13 @@ set(INCLUDES ${INCLUDES}
 )
 
 if(NOT ESP_PLATFORM)
-    target_sources(pico_fido PUBLIC ${SOURCES})
-    target_include_directories(pico_fido PUBLIC ${INCLUDES})
+    target_sources(ciphrakey PUBLIC ${SOURCES})
+    target_include_directories(ciphrakey PUBLIC ${INCLUDES})
 
     set(COMMON_COMPILE_OPTIONS
         -Wall
     )
-    target_compile_options(pico_fido PRIVATE ${COMMON_COMPILE_OPTIONS})
+    target_compile_options(ciphrakey PRIVATE ${COMMON_COMPILE_OPTIONS})
 
     picokeys_apply_strict_flags(
         SOURCES ${SOURCES}
@@ -164,7 +169,7 @@ if(NOT ESP_PLATFORM)
     if(NOT MSVC)
         string(FIND ${CMAKE_C_COMPILER} ":" COMPILER_COLON)
         if(${COMPILER_COLON} GREATER_EQUAL 0)
-            target_compile_options(pico_fido PRIVATE
+            target_compile_options(ciphrakey PRIVATE
                 -Wno-error=use-after-free
             )
         endif()
@@ -177,14 +182,14 @@ if(NOT ESP_PLATFORM)
                 -fdata-sections
                 -ffunction-sections
             )
-            target_compile_options(pico_fido PRIVATE ${EMULATION_NON_MSVC_COMPILE_OPTIONS})
+            target_compile_options(ciphrakey PRIVATE ${EMULATION_NON_MSVC_COMPILE_OPTIONS})
         endif()
 
         if(APPLE)
             set(EMULATION_APPLE_LINK_OPTIONS
                 -Wl,-dead_strip
             )
-            target_link_options(pico_fido PRIVATE ${EMULATION_APPLE_LINK_OPTIONS})
+            target_link_options(ciphrakey PRIVATE ${EMULATION_APPLE_LINK_OPTIONS})
 
             if(DEBUG_APDU)
                 set(DEBUG_APDU_SANITIZER_OPTIONS
@@ -193,19 +198,19 @@ if(NOT ESP_PLATFORM)
                     -O1
                     -fno-omit-frame-pointer
                 )
-                target_compile_options(pico_fido PRIVATE ${DEBUG_APDU_SANITIZER_OPTIONS})
-                target_link_options(pico_fido PRIVATE ${DEBUG_APDU_SANITIZER_OPTIONS})
+                target_compile_options(ciphrakey PRIVATE ${DEBUG_APDU_SANITIZER_OPTIONS})
+                target_link_options(ciphrakey PRIVATE ${DEBUG_APDU_SANITIZER_OPTIONS})
             endif()
         elseif(NOT MSVC)
             set(EMULATION_NON_APPLE_LINK_OPTIONS
                 -Wl,--gc-sections
             )
-            target_link_options(pico_fido PRIVATE ${EMULATION_NON_APPLE_LINK_OPTIONS})
+            target_link_options(ciphrakey PRIVATE ${EMULATION_NON_APPLE_LINK_OPTIONS})
         endif()
 
-        target_link_libraries(pico_fido PRIVATE picokeys_sdk mbedtls)
+        target_link_libraries(ciphrakey PRIVATE picokeys_sdk mbedtls)
         if(NOT MSVC)
-            target_link_libraries(pico_fido PRIVATE pthread m)
+            target_link_libraries(ciphrakey PRIVATE pthread m)
         endif()
 
         add_executable(fido_object_provider_test
@@ -293,7 +298,7 @@ if(NOT ESP_PLATFORM)
         add_test(NAME fido_otp_container_test COMMAND fido_otp_container_test)
     else()
         target_link_libraries(
-            pico_fido
+            ciphrakey
             PRIVATE
                 picokeys_sdk
                 pico_stdlib

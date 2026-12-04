@@ -1,6 +1,6 @@
 # Tests Documentation
 
-This directory contains Pico Fido test code and conformance-related documentation.
+This directory contains CiphraKey test code and upstream conformance documentation.
 
 ## Windows launchers
 
@@ -11,7 +11,7 @@ Ubuntu GitHub Actions jobs.
 
 ## FIDO Alliance conformance results
 
-The current FIDO Alliance Conformance Test App results are documented in
+Historical upstream FIDO Alliance Conformance Test App results are documented in
 [`fido-alliance-conformance-results.md`](./fido-alliance-conformance-results.md).
 
 Those results show that the tested Pico Fido firmware passed the conformance
@@ -19,8 +19,7 @@ tests captured in that report.
 
 ## Important limitation
 
-Passing the FIDO Alliance conformance tests does **not** mean Pico Fido is
-FIDO Alliance certified.
+The upstream conformance results apply to the firmware version tested. A CiphraKey certification would require separate testing and approval.
 
 Official certification requires the separate FIDO Alliance certification
 process and any corresponding approval/listing from the FIDO Alliance. This

@@ -43,7 +43,7 @@ jobs:
           SECURE_BOOT_PKEY: ${{ github.workspace }}/../private.pem
         run: |
            ./workflows/autobuild.sh pico
-           ./build_pico_fido.sh --no-eddsa
+           ./build_ciphrakey.sh --no-eddsa
            ./workflows/autobuild.sh esp32
       - name: Delete private key
         if: always()

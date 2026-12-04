@@ -2,17 +2,17 @@
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
-if [ "${PICO_FIDO_SILENT_CONTAINER:-0}" != "1" ]; then
+if [ "${CIPHRAKEY_SILENT_CONTAINER:-0}" != "1" ]; then
     cd "${ROOT_DIR}"
     source tests/docker_env.sh
     run_in_docker \
-        -e PICO_FIDO_SILENT_CONTAINER=1 \
-        -e CURRENT_FIDO_EMULATOR="${CURRENT_FIDO_EMULATOR:-${ROOT_DIR}/build_in_docker/pico_fido}" \
+        -e CIPHRAKEY_SILENT_CONTAINER=1 \
+        -e CURRENT_FIDO_EMULATOR="${CURRENT_FIDO_EMULATOR:-${ROOT_DIR}/build_in_docker/ciphrakey}" \
         ./tests/run-test-042-in-docker.sh
     exit $?
 fi
 
-WORK_DIR="$(mktemp -d /tmp/pico-fido-test042-ci.XXXXXX)"
+WORK_DIR="$(mktemp -d /tmp/ciphrakey-test042-ci.XXXXXX)"
 PCSC_PID=""
 
 stop_pcscd() {

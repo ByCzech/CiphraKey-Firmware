@@ -1,10 +1,8 @@
-# Pico FIDO
-This project transforms your Raspberry Pi Pico or ESP32 microcontroller into an integrated FIDO Passkey, functioning like a standard USB Passkey for authentication.
-
-If you are looking for a OpenPGP + Fido, see: https://github.com/polhenarejos/pico-fido2. Available through [PicoKey App](https://www.picokeys.com/picokeyapp/ "PicoKey App").
+# CiphraKey
+CiphraKey-Firmware implements a USB FIDO authenticator for Raspberry Pi Pico and ESP32 devices.
 
 ## Features
-Pico FIDO includes the following features:
+CiphraKey includes the following features:
 
 - CTAP 2.3 / CTAP 1
 - Authenticated passkey export and import through the open-source Pico Vault
@@ -46,7 +44,7 @@ Pico FIDO includes the following features:
 - Secure Boot and Secure Lock in RP2350 and ESP32-S3 MCUs
 - One Time Programming to store the master key that encrypts all resident keys and seeds.
 - Rescue interface to allow recovery of the device if it becomes unresponsive or undetectable.
-- LED customization with PicoKey App.
+- LED customization with CiphraKey CLI.
 
 The authenticated credential export and import design is described in Pol
 Henarejos, [*Vaulted Passkeys: A Device-Bound Proposal for Authenticated
@@ -62,29 +60,26 @@ Microcontrollers RP2350 and ESP32-S3 are designed to support secure environments
 **However**, the RP2040 microcontroller lacks this level of security hardware, meaning that it cannot provide the same protection. Data stored on its flash memory, including private or master keys, can be easily accessed or dumped, as encryption of the master key itself is not feasible. Consequently, if an RP2040 device is stolen, any stored private or secret keys may be exposed.
 
 ## Download
-**If you own an ESP32-S3 board, go to [ESP32 Flasher](https://www.picokeys.com/esp32-flasher/) for flashing your Pico FIDO.**
+See [CiphraKey releases](https://github.com/ByCzech/CiphraKey-Firmware/releases) for firmware images. Pick the image for your board and platform.
 
-If you own a Raspberry Pico (RP2040 or RP2350), go to [Download page](https://www.picokeys.com/getting-started/), select your vendor and model and download the proper firmware; or go to [Release page](https://www.github.com/polhenarejos/pico-fido/releases/) and download the UF2 file for your board.
-
-UF2 files are shiped with a VID/PID granted by RaspberryPi (2E8A:10FE). If you plan to use it with OpenSC or similar tools, you should modify Info.plist of CCID driver to add these VID/PID or use the [PicoKey App](https://www.picokeys.com/picokeyapp/ "PicoKey App").
+The default USB product string is `CiphraKey` and the manufacturer is `ByCzech`. The PHY profile can override the product string. PC/SC support may require adding the active VID/PID to the host CCID driver configuration.
 
 You can use whatever VID/PID for internal purposes, but remember that you are not authorized to distribute the binary with a VID/PID that you do not own.
 
-Note that the [PicoKey App](https://www.picokeys.com/picokeyapp/ "PicoKey App") is the most recommended.
+Use [CiphraKey CLI](https://github.com/ByCzech/CiphraKey-CLI) for device information and PHY configuration.
 
 ## Build for Raspberry Pico
 Before building, ensure you have installed the toolchain for the Pico and that the Pico SDK is properly located on your drive.
 
 ```sh
-git clone https://github.com/polhenarejos/pico-fido
-git submodule update --init --recursive
-cd pico-fido
+git clone --branch ciphrakey/develop --recurse-submodules https://github.com/ByCzech/CiphraKey-Firmware.git
+cd CiphraKey-Firmware
 mkdir build
 cd build
-PICO_SDK_PATH=/path/to/pico-sdk cmake .. -DPICO_BOARD=board_type -DUSB_VID=0x1234 -DUSB_PID=0x5678
+PICO_SDK_PATH=/path/to/pico-sdk cmake .. -DPICO_BOARD=board_type
 make
 ```
-Note that `PICO_BOARD`, `USB_VID` and `USB_PID` are optional. If not provided, `pico` board and VID/PID `FEFF:FCFD` will be used.
+The default Pico board is `pico` and the default firmware VID/PID is `2E8A:10FE`.
 
 Additionally, you can pass the `VIDPID=value` parameter to build the firmware with a known VID/PID. The supported values are:
 
@@ -99,38 +94,38 @@ Additionally, you can pass the `VIDPID=value` parameter to build the firmware wi
 - `Gnuk`
 - `GnuPG`
 
-After running `make`, the binary file `pico_fido.uf2` will be generated. To load this onto your Pico board:
+After running `make`, the binary file `ciphrakey.uf2` will be generated. To load this onto your Pico board:
 
 1. Put the Pico board into loading mode by holding the `BOOTSEL` button while plugging it in.
-2. Copy the `pico_fido.uf2` file to the new USB mass storage device that appears.
+2. Copy the `ciphrakey.uf2` file to the new USB mass storage device that appears.
 3. Once the file is copied, the Pico mass storage device will automatically disconnect, and the Pico board will reset with the new firmware.
 4. A blinking LED will indicate that the device is ready to work.
 
 ## Led blink
-Pico FIDO uses the led to indicate the current status. Four states are available:
+CiphraKey uses the led to indicate the current status. Four states are available:
 ### Press to confirm
 The Led is almost on all the time. It goes off for 100 miliseconds every second.
 
 ![Press to confirm](https://user-images.githubusercontent.com/55573252/162008917-6a730eac-396c-44cc-890e-802294be30a3.gif)
 
 ### Idle mode
-In idle mode, the Pico FIDO goes to sleep. It waits for a command and it is awaken by the driver. The Led is almost off all the time. It goes on for 500 milliseconds every second.
+In idle mode, CiphraKey goes to sleep. It waits for a command and it is awaken by the driver. The Led is almost off all the time. It goes on for 500 milliseconds every second.
 
 ![Idle mode](https://user-images.githubusercontent.com/55573252/162008980-d5a5caad-072e-400c-98e3-2c606b4b2af9.gif)
 
 ### Active mode
-In active mode, the Pico FIDO is awaken and ready to receive a command. It blinks four times in a second.
+In active mode, CiphraKey is awaken and ready to receive a command. It blinks four times in a second.
 
 ![Active](https://user-images.githubusercontent.com/55573252/162008997-1ea8cd7e-5384-4893-9dcb-b473153fc375.gif)
 
 ### Processing
-While processing, the Pico FIDO is busy and cannot receive additional commands until the current is processed. In this state, the Led blinks 20 times in a second.
+While processing, CiphraKey is busy and cannot receive additional commands until the current is processed. In this state, the Led blinks 20 times in a second.
 
 ![Processing](https://user-images.githubusercontent.com/55573252/162009007-df45111e-2473-4a92-97c5-15c3cd19babd.gif)
 
 ## Driver
 
-Pico FIDO uses the `HID` driver, which is present in all operating systems. It should be detected by all OS and browser/applications just like normal USB FIDO keys.
+CiphraKey uses the `HID` driver, which is present in all operating systems. It should be detected by all OS and browser/applications just like normal USB FIDO keys.
 
 ## Tests
 
@@ -148,55 +143,15 @@ To run a subset of tests, use the `-k <test>` flag:
 pytest -k test_credprotect
 ```
 
-## License and Commercial Use
+## License
 
-This project is available under two editions:
-
-**Community Edition (FOSS)**
-- Released under the GNU Affero General Public License v3 (AGPLv3).
-- You are free to study, modify, and run the code, including for internal evaluation.
-- If you distribute modified binaries/firmware, OR if you run a modified version of this project as a network-accessible service, you must provide the corresponding source code to the users of that binary or service, as required by AGPLv3.
-- No warranty. No SLA. No guaranteed support.
-
-**Enterprise / Commercial Edition**
-- Proprietary license for organizations that want to:
-  - run this in production with multiple users/devices,
-  - integrate it into their own product/appliance,
-  - enforce corporate policies (PIN policy, admin/user roles, revocation),
-  - deploy it as an internal virtualized / cloud-style service,
-  - and *not* be required to publish derivative source code.
-- Base package includes:
-  - commercial license (no AGPLv3 disclosure obligation for your modifications / integration)
-  - onboarding call
-  - access to officially signed builds
-- Optional / on-demand enterprise components that can be added case-by-case:
-  - ability to operate in multi-user / multi-device environments
-  - device inventory, traceability and secure revocation/offboarding
-  - custom attestation, per-organization device identity / anti-cloning
-  - virtualization / internal "HSM or auth backend" service for multiple teams or tenants
-  - post-quantum (PQC) key material handling and secure PQC credential storage
-  - hierarchical deterministic key derivation (HD wallet–style key trees for per-user / per-tenant keys, firmware signing trees, etc.)
-  - cryptographically signed audit trail / tamper-evident logging
-  - dual-control / two-person approval for high-risk operations
-  - secure key escrow / disaster recovery strategy
-  - release-signing / supply-chain hardening toolchain
-  - policy-locked hardened mode ("FIPS-style profile")
-  - priority security-response SLA
-  - white-label demo / pre-sales bundle
-
-Typical licensing models:
-- Internal use (single legal entity, including internal private cloud / virtualized deployments).
-- OEM / Redistribution / Service (ship in your product OR offer it as a service to third parties).
-
-These options are scoped and priced individually depending on which components you actually need.
-
-For commercial licensing and enterprise features, email pol@henarejos.me
-Subject: `ENTERPRISE LICENSE <your company name>`
-
-See `ENTERPRISE.md` for details.
+CiphraKey-Firmware is distributed under the GNU Affero General Public License, version 3. See [LICENSE](LICENSE).
 
 ## Credits
-Pico FIDO uses the following libraries or portion of code:
+
+CiphraKey-Firmware is maintained by Jaroslav Mikulík (ByCzech) and is based on [Pico FIDO](https://github.com/polhenarejos/pico-fido) by Pol Henarejos. It uses [CiphraKey-SDK](https://github.com/ByCzech/CiphraKey-SDK), based on the original Pico Keys SDK.
+
+CiphraKey uses the following libraries or portion of code:
 - MbedTLS for cryptographic operations.
 - TinyUSB for low level USB procedures.
 - TinyCBOR for CBOR parsing and formatting.

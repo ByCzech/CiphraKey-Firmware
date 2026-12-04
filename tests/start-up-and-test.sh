@@ -4,5 +4,5 @@
 sleep 2
 rm -f memory.flash
 cp -R tests/docker/fido2/* /usr/local/lib/python3.11/dist-packages/fido2/hid
-./build_in_docker/pico_fido > /dev/null &
+./build_in_docker/ciphrakey > /dev/null &
 pytest tests

@@ -22,7 +22,7 @@ from conftest import Device
 
 
 PIN = "12345678"
-STATE_DIR = Path(os.environ.get("PICO_FIDO_SILENT_DIR", "/tmp/pico-fido-silent-authentication"))
+STATE_DIR = Path(os.environ.get("CIPHRAKEY_SILENT_DIR", "/tmp/ciphrakey-silent-authentication"))
 STATE_FILE = STATE_DIR / "credentials.pickle"
 SILENT_CREDENTIAL_ID = b"\x00\x01" * 8
 SILENT_SIGNATURE = b"\x0b" * 64
@@ -152,10 +152,10 @@ def verify_state() -> None:
 
 
 def test_silent_authentication_survives_restart_without_pin() -> None:
-    phase = os.environ.get("PICO_FIDO_SILENT_PHASE")
+    phase = os.environ.get("CIPHRAKEY_SILENT_PHASE")
     if phase == "create":
         create_state()
     elif phase == "verify":
         verify_state()
     else:
-        pytest.skip("set PICO_FIDO_SILENT_PHASE to create or verify")
+        pytest.skip("set CIPHRAKEY_SILENT_PHASE to create or verify")

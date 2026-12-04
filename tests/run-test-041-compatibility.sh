@@ -2,11 +2,11 @@
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 LEGACY_FIDO_EMULATOR="${LEGACY_FIDO_EMULATOR:-${ROOT_DIR}/legacy/build_in_docker/pico_fido}"
-CURRENT_FIDO_EMULATOR="${CURRENT_FIDO_EMULATOR:-${ROOT_DIR}/build_emulation/pico_fido}"
+CURRENT_FIDO_EMULATOR="${CURRENT_FIDO_EMULATOR:-${ROOT_DIR}/build_emulation/ciphrakey}"
 PYTEST="${PYTEST:-${ROOT_DIR}/tests/venv/bin/pytest}"
-TEST_FILE="${ROOT_DIR}/tests/pico-fido/test_041_object_compatibility.py"
+TEST_FILE="${ROOT_DIR}/tests/ciphrakey/test_041_object_compatibility.py"
 KEEP_COMPAT_ARTIFACTS="${KEEP_COMPAT_ARTIFACTS:-0}"
-WORK_DIR="$(mktemp -d /tmp/pico-fido-test041.XXXXXX)"
+WORK_DIR="$(mktemp -d /tmp/ciphrakey-test041.XXXXXX)"
 FLASH_DIR="${WORK_DIR}/flash"
 STATE_DIR="${WORK_DIR}/state"
 EMULATOR_PID=""
@@ -133,7 +133,7 @@ run_phase() {
 
     echo "Running test 041 phase: ${phase}"
     start_emulator "${emulator}" "${phase}"
-    PICO_FIDO_COMPAT_PHASE="${phase}" PICO_FIDO_COMPAT_DIR="${STATE_DIR}" PICO_FIDO_COMPAT_FLASH="${FLASH_DIR}/memory.flash" "${PYTEST}" -q "${TEST_FILE}"
+    CIPHRAKEY_COMPAT_PHASE="${phase}" CIPHRAKEY_COMPAT_DIR="${STATE_DIR}" CIPHRAKEY_COMPAT_FLASH="${FLASH_DIR}/memory.flash" "${PYTEST}" -q "${TEST_FILE}"
     stop_emulator
 
     if [ "${phase}" = "upgrade" ]; then

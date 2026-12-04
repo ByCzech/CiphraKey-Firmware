@@ -1,7 +1,12 @@
 #!/bin/bash
 
 #
-# This file is part of the Pico FIDO distribution (https://github.com/polhenarejos/pico-fido).
+# This file is part of CiphraKey-Firmware.
+# https://github.com/ByCzech/CiphraKey-Firmware
+#
+# Copyright (c) 2026 Jaroslav Mikulík.
+# Based on Pico FIDO by Pol Henarejos.
+# https://github.com/polhenarejos/pico-fido
 # Copyright (c) 2022 Pol Henarejos.
 #
 # This program is free software: you can redistribute it and/or modify
@@ -21,7 +26,7 @@ VERSION_MAJOR="4" #Version of Pico CCID Core
 VERSION_MINOR="0"
 
 echo "----------------------------"
-echo "VID/PID patcher for Pico FIDO"
+echo "VID/PID patcher for CiphraKey"
 echo "----------------------------"
 echo ""
 
@@ -60,7 +65,7 @@ if ! [[ $PID =~ ^[0-9A-Fa-f]{1,}$ ]] ; then
     exit 1
 fi
 
-UF2_FILE_IF="pico_fido.uf2"
+UF2_FILE_IF="ciphrakey.uf2"
 UF2_FILE_OF="$UF2_FILE_IF"
 
 if [ "$#" -ge 2 ]; then

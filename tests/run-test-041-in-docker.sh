@@ -2,18 +2,18 @@
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
-if [ "${PICO_FIDO_COMPAT_CONTAINER:-0}" != "1" ]; then
+if [ "${CIPHRAKEY_COMPAT_CONTAINER:-0}" != "1" ]; then
     cd "${ROOT_DIR}"
     source tests/docker_env.sh
     run_in_docker \
-        -e PICO_FIDO_COMPAT_CONTAINER=1 \
+        -e CIPHRAKEY_COMPAT_CONTAINER=1 \
         -e LEGACY_FIDO_EMULATOR="${LEGACY_FIDO_EMULATOR:-${ROOT_DIR}/legacy/build_in_docker/pico_fido}" \
-        -e CURRENT_FIDO_EMULATOR="${CURRENT_FIDO_EMULATOR:-${ROOT_DIR}/build_in_docker/pico_fido}" \
+        -e CURRENT_FIDO_EMULATOR="${CURRENT_FIDO_EMULATOR:-${ROOT_DIR}/build_in_docker/ciphrakey}" \
         ./tests/run-test-041-in-docker.sh
     exit $?
 fi
 
-WORK_DIR="$(mktemp -d /tmp/pico-fido-test041-ci.XXXXXX)"
+WORK_DIR="$(mktemp -d /tmp/ciphrakey-test041-ci.XXXXXX)"
 PCSC_PID=""
 
 stop_pcscd() {

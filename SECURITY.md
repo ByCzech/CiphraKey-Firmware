@@ -2,7 +2,7 @@
 
 ## System and scope
 
-This repository contains Pico FIDO firmware for Raspberry Pi Pico and ESP32
+This repository contains CiphraKey firmware for Raspberry Pi Pico and ESP32
 devices. The security scope includes CTAP and U2F command handling, PIN and
 user-presence authorization, credential and seed storage, Vault operations,
 USB HID/CCID interfaces, reset and recovery paths, and secure-boot, secure-lock,
@@ -35,7 +35,7 @@ deriving the deterministic nonce or writing the encrypted record.
 ## Reporting
 
 Use a private GitHub security advisory for the
-[pico-fido repository](https://github.com/polhenarejos/pico-fido/security/advisories/new)
+[CiphraKey-Firmware repository](https://github.com/ByCzech/CiphraKey-Firmware/security/advisories/new)
 when available. Otherwise contact the maintainers through the private channel
 listed by the project. Include the affected version or commit, board and MCU,
 transport, attack prerequisites, impact, and a minimal reproduction.

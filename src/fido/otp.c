@@ -1,5 +1,10 @@
 /*
- * This file is part of the Pico FIDO distribution (https://github.com/polhenarejos/pico-fido).
+ * This file is part of CiphraKey-Firmware.
+ * https://github.com/ByCzech/CiphraKey-Firmware
+ *
+ * Copyright (c) 2026 Jaroslav Mikulík.
+ * Based on Pico FIDO by Pol Henarejos.
+ * https://github.com/polhenarejos/pico-fido
  * Copyright (c) 2022 Pol Henarejos.
  *
  * This program is free software: you can redistribute it and/or modify
@@ -672,8 +677,8 @@ static uint16_t otp_status(bool is_otp) {
     if (is_otp) {
         res_APDU_size++;
     }
-    res_APDU[res_APDU_size++] = PICO_FIDO_VERSION_MAJOR;
-    res_APDU[res_APDU_size++] = PICO_FIDO_VERSION_MINOR;
+    res_APDU[res_APDU_size++] = CIPHRAKEY_VERSION_MAJOR;
+    res_APDU[res_APDU_size++] = CIPHRAKEY_VERSION_MINOR;
     res_APDU[res_APDU_size++] = 0;
     res_APDU[res_APDU_size++] = config_seq;
     uint8_t opts = otp_status_flags();
@@ -1185,8 +1190,8 @@ static uint16_t otp_hid_get_report_cb(uint8_t itf,
     else {
         if (is_busy()) {
             memset(buffer, 0, 8);
-            buffer[1] = PICO_FIDO_VERSION_MAJOR;
-            buffer[2] = PICO_FIDO_VERSION_MINOR;
+            buffer[1] = CIPHRAKEY_VERSION_MAJOR;
+            buffer[2] = CIPHRAKEY_VERSION_MINOR;
             buffer[4] = otp_status_config_seq;
             buffer[5] = otp_status_config_flags;
             buffer[7] = 0x80;

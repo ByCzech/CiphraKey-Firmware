@@ -148,7 +148,7 @@ def _live_device(request):
 
 
 def _live_pin(device):
-    pin = os.environ.get("PICO_FIDO_VAULT_PIN") or "12345678"
+    pin = os.environ.get("CIPHRAKEY_VAULT_PIN") or "12345678"
     protocol = PinProtocolV2()
     client_pin = ClientPin(Ctap2(device.dev), protocol)
     try:
@@ -165,21 +165,21 @@ def _live_pin(device):
 
 
 def _live_enrollment(device):
-    enrollment_json = os.environ.get("PICO_FIDO_VAULT_ENROLLMENT_JSON")
+    enrollment_json = os.environ.get("CIPHRAKEY_VAULT_ENROLLMENT_JSON")
     if enrollment_json:
         try:
             value = json.loads(enrollment_json)
         except json.JSONDecodeError as error:
-            pytest.fail(f"invalid PICO_FIDO_VAULT_ENROLLMENT_JSON: {error}")
+            pytest.fail(f"invalid CIPHRAKEY_VAULT_ENROLLMENT_JSON: {error}")
     else:
-        enrollment_path = os.environ.get("PICO_FIDO_VAULT_ENROLLMENT")
+        enrollment_path = os.environ.get("CIPHRAKEY_VAULT_ENROLLMENT")
         path = Path(enrollment_path or DEFAULT_ENROLLMENT)
         if not path.is_file():
             if not enrollment_path:
                 pytest.skip("live Vault enrollment test requires an enrollment file or JSON")
             pytest.fail(f"enrollment JSON does not exist: {path}")
         value = json.loads(path.read_text(encoding="utf-8"))
-    passphrase = os.environ.get("PICO_FIDO_VAULT_PASSPHRASE") or "test"
+    passphrase = os.environ.get("CIPHRAKEY_VAULT_PASSPHRASE") or "test"
     plain = _open_enrollment(value, passphrase)
     kvault = base64.b64decode(plain["kvault"])
     private_key = x448.X448PrivateKey.from_private_bytes(base64.b64decode(plain["x448_private"]))
@@ -395,8 +395,8 @@ def test_live_export_import_roundtrip(request):
 def test_live_unenroll_requires_explicit_opt_in(request):
     device = _live_device(request)
     is_emulation = getattr(getattr(device.dev, "descriptor", None), "serial_number", None) == "AAAAAA"
-    if not is_emulation and os.environ.get("PICO_FIDO_VAULT_DESTRUCTIVE_TESTS") != "1":
-        pytest.skip("set PICO_FIDO_VAULT_DESTRUCTIVE_TESTS=1 to erase the device vault")
+    if not is_emulation and os.environ.get("CIPHRAKEY_VAULT_DESTRUCTIVE_TESTS") != "1":
+        pytest.skip("set CIPHRAKEY_VAULT_DESTRUCTIVE_TESTS=1 to erase the device vault")
     pin = _live_pin(device)
     code, _ = _vendor_call(device, VAULT_UNENROLL, pin=pin)
     assert code == 0

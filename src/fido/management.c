@@ -1,5 +1,10 @@
 /*
- * This file is part of the Pico FIDO distribution (https://github.com/polhenarejos/pico-fido).
+ * This file is part of CiphraKey-Firmware.
+ * https://github.com/ByCzech/CiphraKey-Firmware
+ *
+ * Copyright (c) 2026 Jaroslav Mikulík.
+ * Based on Pico FIDO by Pol Henarejos.
+ * https://github.com/polhenarejos/pico-fido
  * Copyright (c) 2022 Pol Henarejos.
  *
  * This program is free software: you can redistribute it and/or modify
@@ -37,7 +42,7 @@ const uint8_t man_aid[] = {
 static int man_select(app_t *a, uint8_t force) {
     a->process_apdu = man_process_apdu;
     a->unload = man_unload;
-    sprintf((char *) res_APDU, "%d.%d.0", PICO_FIDO_VERSION_MAJOR, PICO_FIDO_VERSION_MINOR);
+    sprintf((char *) res_APDU, "%d.%d.0", CIPHRAKEY_VERSION_MAJOR, CIPHRAKEY_VERSION_MINOR);
     res_APDU_size = (uint16_t)strlen((char *) res_APDU);
     apdu.ne = res_APDU_size;
     if (force) {
@@ -112,8 +117,8 @@ int man_get_config(void) {
     res_APDU[res_APDU_size++] = 0x01;
     res_APDU[res_APDU_size++] = TAG_VERSION;
     res_APDU[res_APDU_size++] = 3;
-    res_APDU[res_APDU_size++] = PICO_FIDO_VERSION_MAJOR;
-    res_APDU[res_APDU_size++] = PICO_FIDO_VERSION_MINOR;
+    res_APDU[res_APDU_size++] = CIPHRAKEY_VERSION_MAJOR;
+    res_APDU[res_APDU_size++] = CIPHRAKEY_VERSION_MINOR;
     res_APDU[res_APDU_size++] = 0;
     if (!file_has_data(ef)) {
         res_APDU[res_APDU_size++] = TAG_USB_ENABLED;

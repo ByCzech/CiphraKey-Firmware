@@ -1,5 +1,10 @@
 /*
- * This file is part of the Pico FIDO distribution (https://github.com/polhenarejos/pico-fido).
+ * This file is part of CiphraKey-Firmware.
+ * https://github.com/ByCzech/CiphraKey-Firmware
+ *
+ * Copyright (c) 2026 Jaroslav Mikulík.
+ * Based on Pico FIDO by Pol Henarejos.
+ * https://github.com/polhenarejos/pico-fido
  * Copyright (c) 2022 Pol Henarejos.
  *
  * This program is free software: you can redistribute it and/or modify
@@ -220,7 +225,7 @@ int cbor_get_info(void) {
 
     }
     CBOR_CHECK(cbor_encode_uint(&mapEncoder, 0x0E));
-    CBOR_CHECK(cbor_encode_uint(&mapEncoder, PICO_FIDO_VERSION)); // firmwareVersion
+    CBOR_CHECK(cbor_encode_uint(&mapEncoder, CIPHRAKEY_VERSION)); // firmwareVersion
 
     CBOR_CHECK(cbor_encode_uint(&mapEncoder, 0x0F));
     CBOR_CHECK(cbor_encode_uint(&mapEncoder, MAX_CREDBLOB_LENGTH)); // maxCredBlobLength

@@ -1,11 +1,11 @@
 #!/bin/bash -eu
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-CURRENT_FIDO_EMULATOR="${CURRENT_FIDO_EMULATOR:-${ROOT_DIR}/build_emulation/pico_fido}"
+CURRENT_FIDO_EMULATOR="${CURRENT_FIDO_EMULATOR:-${ROOT_DIR}/build_emulation/ciphrakey}"
 PYTEST="${PYTEST:-${ROOT_DIR}/tests/venv/bin/pytest}"
-TEST_FILE="${ROOT_DIR}/tests/pico-fido/test_042_silent_authentication.py"
+TEST_FILE="${ROOT_DIR}/tests/ciphrakey/test_042_silent_authentication.py"
 KEEP_SILENT_ARTIFACTS="${KEEP_SILENT_ARTIFACTS:-0}"
-WORK_DIR="$(mktemp -d /tmp/pico-fido-test042.XXXXXX)"
+WORK_DIR="$(mktemp -d /tmp/ciphrakey-test042.XXXXXX)"
 FLASH_DIR="${WORK_DIR}/flash"
 STATE_DIR="${WORK_DIR}/state"
 EMULATOR_PID=""
@@ -71,7 +71,7 @@ run_phase() {
 
     echo "Running test 042 phase: ${phase}"
     start_emulator "${phase}"
-    PICO_FIDO_SILENT_PHASE="${phase}" PICO_FIDO_SILENT_DIR="${STATE_DIR}" "${PYTEST}" -q "${TEST_FILE}"
+    CIPHRAKEY_SILENT_PHASE="${phase}" CIPHRAKEY_SILENT_DIR="${STATE_DIR}" "${PYTEST}" -q "${TEST_FILE}"
     stop_emulator
 }
 

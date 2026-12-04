@@ -1,5 +1,10 @@
 /*
- * This file is part of the Pico FIDO distribution (https://github.com/polhenarejos/pico-fido).
+ * This file is part of CiphraKey-Firmware.
+ * https://github.com/ByCzech/CiphraKey-Firmware
+ *
+ * Copyright (c) 2026 Jaroslav Mikulík.
+ * Based on Pico FIDO by Pol Henarejos.
+ * https://github.com/polhenarejos/pico-fido
  * Copyright (c) 2022 Pol Henarejos.
  *
  * This program is free software: you can redistribute it and/or modify
@@ -79,10 +84,10 @@ const uint8_t atr_fido[] = {
 uint8_t certdev_sha256[32] = { 0 };
 
 static uint8_t fido_get_version_major(void) {
-    return PICO_FIDO_VERSION_MAJOR;
+    return CIPHRAKEY_VERSION_MAJOR;
 }
 static uint8_t fido_get_version_minor(void) {
-    return PICO_FIDO_VERSION_MINOR;
+    return CIPHRAKEY_VERSION_MINOR;
 }
 
 static int fido_select(app_t *a, uint8_t force) {

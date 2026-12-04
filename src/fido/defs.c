@@ -1,5 +1,10 @@
 /*
- * This file is part of the Pico FIDO distribution (https://github.com/polhenarejos/pico-fido).
+ * This file is part of CiphraKey-Firmware.
+ * https://github.com/ByCzech/CiphraKey-Firmware
+ *
+ * Copyright (c) 2026 Jaroslav Mikulík.
+ * Based on Pico FIDO by Pol Henarejos.
+ * https://github.com/polhenarejos/pico-fido
  * Copyright (c) 2022 Pol Henarejos.
  *
  * This program is free software: you can redistribute it and/or modify
@@ -19,6 +24,6 @@
 #include "fido.h"
 #include "version.h"
 
-uint8_t PICO_PRODUCT = 2; // Pico FIDO
-uint8_t PICO_VERSION_MAJOR = PICO_FIDO_VERSION_MAJOR;
-uint8_t PICO_VERSION_MINOR = PICO_FIDO_VERSION_MINOR;
+uint8_t PICO_PRODUCT = 2; // CiphraKey FIDO product type
+uint8_t PICO_VERSION_MAJOR = CIPHRAKEY_VERSION_MAJOR;
+uint8_t PICO_VERSION_MINOR = CIPHRAKEY_VERSION_MINOR;

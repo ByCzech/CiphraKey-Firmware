@@ -1,4 +1,8 @@
-# Enterprise / Commercial Edition
+# Upstream enterprise licensing reference
+
+The text below describes the original Pico FIDO offering from Pol Henarejos. CiphraKey-Firmware is distributed under [its AGPLv3 license](LICENSE).
+
+## Original enterprise and commercial offering
 
 This project is offered under two editions:
 

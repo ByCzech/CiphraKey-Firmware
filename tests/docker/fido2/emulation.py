@@ -67,7 +67,7 @@ def get_descriptor(_):
     HOST = 'localhost'    # The remote host
     PORT = 35962              # The same port as used by the server
     s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-    return HidDescriptor(s, 0x00, 0x00, 64, 64, "Pico-Fido", "AAAAAA")
+    return HidDescriptor(s, 0x00, 0x00, 64, 64, "CiphraKey", "AAAAAA")
 
 def list_descriptors():
     devices = []
